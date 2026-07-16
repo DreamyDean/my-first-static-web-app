@@ -152,15 +152,15 @@
 <div class="sheet">
   <header>
     <div class="eyebrow">Tenancy ledger tool · leap-year aware</div>
-    <h1>Dreamy <em>Dean's</em> Rent Calculator</h1>
-    <p class="lede">Generic rent calculators assume a 365-day year. Your lease has real dates. Enter them and get the true day count, the exact total, and what a monthly instalment should be — with the standard-convention figure alongside for comparison.</p>
+    <h1>Dreamy <em>Dean's</em> Monthly Rent Calculator</h1>
+    <p class="lede"> Fill in the details from your lease to get a true monthly calculation.</p>
   </header>
 
   <div class="card">
     <div class="inputs">
       <div>
         <label for="rent">Weekly rent (AUD)</label>
-        <input id="rent" type="number" min="1" step="0.01" value="660">
+        <input id="rent" type="number" min="1" step="0.01" value="">
       </div>
       <div>
         <label for="start">Lease start <span class="req" id="startReq" title="Required">*</span></label>
@@ -198,33 +198,23 @@
       <div class="stat"><b id="daily">—</b><small>daily rate (weekly ÷ 7)</small></div>
       <div class="stat total"><b id="total">—</b><small>total rent for the term</small></div>
       <div class="stat"><b id="instalments">—</b><small>monthly instalments</small></div>
-      <div class="stat total"><b id="monthly">—</b><small>exact monthly amount</small></div>
+      <div class="stat total"><b id="monthly">—</b><small>monthly amount</small></div>
     </div>
 
     <p class="leap-badge" id="leapBadge">⚑ This term includes 29 February — day count already accounts for it.</p>
 
     <table id="compare" hidden>
-      <caption>Formula Breakdown</caption>
       <thead>
         <tr><th>Method</th><th>Formula</th><th class="num">Monthly</th><th class="num">× instalments</th></tr>
       </thead>
       <tbody>
         <tr>
-          <td>This lease (exact)</td>
-          <td>(weekly ÷ 7) × <span id="fDays">—</span> ÷ <span id="fInst">—</span></td>
           <td class="num" id="exactMonthly">—</td>
           <td class="num" id="exactTotal">—</td>
         </tr>
         <tr>
-          <td>Convention (365-day)</td>
-          <td>(weekly ÷ 7) × 365 ÷ 12</td>
           <td class="num" id="convMonthly">—</td>
           <td class="num" id="convTotal">—</td>
-        </tr>
-        <tr class="diff">
-          <td colspan="2">Difference over the term</td>
-          <td class="num" id="diffMonthly">—</td>
-          <td class="num" id="diffTotal">—</td>
         </tr>
       </tbody>
     </table>
